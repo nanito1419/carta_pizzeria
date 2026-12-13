@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta de pizzas | {{ copy.brand }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  <script src="{{ url_for('static', path='/script.js') }}" defer></script>
+</head>
+<body>
+  <main class="menu">
+    <header>
+      <p class="brand">{{ copy.brand }} · Carta de pizzas</p>
+      <h1>Armá tu pizza</h1>
+      <p>La base incluye masa y salsa de tomate. Elegí el tamaño y sumá los ingredientes que más te gusten.</p>
+    </header>
+
+    <div class="builder" id="pizza-builder">
+      <div>
+        <fieldset>
+          <legend>1. Elegí el tamaño</legend>
+          <div class="options">
+            {% for id, label, price in sizes %}
+            <label>
+              <input type="radio" name="size" value="{{ id }}" data-price="{{ price }}" {% if loop.first %}checked{% endif %}>
+              <span>{{ label }}</span><small>$ {{ "{:,}".format(price).replace(",", ".") }}</small>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Agregá o quitá ingredientes</legend>
+          <div class="options">
+            {% for id, label, price in ingredients %}
+            <label>
+              <input type="checkbox" name="ingredient" value="{{ id }}" data-price="{{ price }}">
+              <span>{{ label }}</span><small>+ $ {{ "{:,}".format(price).replace(",", ".") }}</small>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <noscript><p>Activá JavaScript para que el total se actualice al cambiar tu selección.</p></noscript>
+      </div>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <img src="{{ url_for('static', path='/assets/pizza.svg') }}" alt="" width="240" height="240">
+        <h2 id="summary-title">Total estimado</h2>
+        <output id="pizza-total" aria-labelledby="summary-title">$ {{ "{:,}".format(sizes[0][2]).replace(",", ".") }}</output>
+        <p>Precios de ejemplo.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

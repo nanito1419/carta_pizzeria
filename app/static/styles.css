@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f0d0e;
+  --surface: #1c1716;
+  --ink: #f4eee6;
+  --muted: #c4b7ad;
+  --accent: #2df952;
+  --line: #665750;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(ellipse at top, #301b16, var(--bg) 65%);
+  min-height: 100vh;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.menu {
+  width: min(100%, 65rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 4rem);
+}
+
+header { margin-bottom: 2rem; }
+.brand { color: var(--accent); font-weight: 700; }
+h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; }
+p { color: var(--muted); }
+
+.builder { display: grid; gap: 1.5rem; align-items: start; }
+
+fieldset {
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+legend { padding: 0; margin-bottom: .65rem; font-weight: 700; }
+.options { display: grid; gap: .5rem; }
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3rem;
+  padding: .6rem .75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  cursor: pointer;
+}
+
+.options label:has(input:checked) { border-color: var(--accent); }
+.options input { accent-color: var(--accent); margin: 0; }
+.options input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.options small { margin-inline-start: auto; color: var(--muted); white-space: nowrap; }
+
+.summary {
+  padding: 1.25rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.summary img { display: block; width: min(60%, 14rem); height: auto; margin-inline: auto; }
+.summary h2 { margin: .25rem 0 0; font-size: 1rem; }
+.summary output { color: var(--accent); font-size: 2rem; font-weight: 800; }
+.summary p { margin: .25rem 0 0; }
+
+@media (min-width: 46rem) {
+  .builder { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
